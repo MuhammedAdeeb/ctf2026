@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Mission | Interstellar CTF</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <div class="stars"></div>
+        
+        <div class="auth-container">
+            <div class="auth-text">
+                <div class="pill-badge">● SECURE THE GALAXY</div>
+                <h1 class="auth-heading">Embark on an<br><span>Interstellar</span> Cyber<br>Mission</h1>
+                <p style="color: #8b9bb4; font-size: 1.1rem; line-height: 1.6; max-width: 500px;">
+                    Join the elite cybersecurity force. Penetrate alien firewalls, 
+                    decrypt cosmic signals, and secure the future of the alliance.
+                </p>
+                
+                <div style="margin-top: 30px; display: flex; align-items: center; gap: 15px;">
+                    <div style="display: flex;">
+                        <div style="width:40px; height:40px; border-radius:50%; background:#333; border:2px solid #0b1a3a;"></div>
+                        <div style="width:40px; height:40px; border-radius:50%; background:#555; border:2px solid #0b1a3a; margin-left:-15px;"></div>
+                        <div style="width:40px; height:40px; border-radius:50%; background:#777; border:2px solid #0b1a3a; margin-left:-15px;"></div>
+                    </div>
+                    <span style="color: white; font-weight: bold;">2,458 <span style="font-weight:normal; color:#8b9bb4;">Agents Active</span></span>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="form-tabs">
+                    <a href="#" class="tab active">Join Mission</a>
+                    <a href="/login" class="tab">Resume Mission</a>
+                </div>
+
+                <form action="/register" method="POST">
+                    
+                    <div class="input-group">
+                        <label class="input-label">Codename / Full Name</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-id-card"></i>
+                            <input type="text" name="name" placeholder="Agent Zero" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Comms Frequency (Phone)</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-phone"></i>
+                            <input type="text" name="phone" placeholder="+1 (555) 000-0000">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Secure Uplink (Email)</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-at"></i>
+                            <input type="email" name="email" placeholder="agent@unifysec.com" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Affiliation (College/Org)</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <input type="text" name="college" placeholder="Starfleet Academy">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%; border:none; margin-top: 10px; cursor: pointer;">
+                        INITIATE LAUNCH SEQUENCE
+                    </button>
+
+                    <p class="disclaimer">
+                        By accessing the terminal, you agree to the <a href="#">Star Protocols</a> and <a href="#">Data Treaty</a>.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

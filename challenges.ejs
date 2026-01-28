@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Command Center | Interstellar</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">ESTABLISHING UPLINK...</div>
+    </div>
+
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+
+    <nav id="mainNav" style="position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; display:flex; justify-content: center; padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(3, 7, 18, 0.95); backdrop-filter: blur(10px); transition: top 0.3s;">
+        <div style="width: 100%; max-width: 1400px; display: flex; justify-content: space-between; align-items: center;">
+            <a href="/" class="logo" style="text-decoration: none; color: white;">
+    <i class="fa-solid fa-rocket"></i> INTERSTELLAR CTF
+</a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/challenges" style="color:var(--accent-cyan);">Challenges</a>
+                <a href="/scoreboard">Leaderboard</a>
+                <a href="/about">Briefing</a>
+            </div>
+            <div class="auth-buttons">
+                <span style="color:white; margin-right:15px; font-size:0.9rem;">
+                    <i class="fa-solid fa-user-astronaut"></i> Cmdr. <%= typeof user !== 'undefined' ? user.name : 'Guest' %>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container" style="margin-top: 80px; height: calc(100vh - 80px); background: transparent;">
+        
+        <aside class="sidebar anim-fade-left" style="background: rgba(11, 18, 33, 0.8); backdrop-filter: blur(10px);">
+            
+            <div class="session-card tilt-card">
+                <div class="squad-shine"></div>
+                <div style="display:flex; justify-content:space-between; color:#8b9bb4; font-size:0.8rem;">
+                    <span>CURRENT SESSION</span>
+                    <span style="background:rgba(0, 255, 136, 0.1); color:#00ff88; padding:2px 8px; border-radius:4px; border:1px solid rgba(0,255,136,0.3);">Active</span>
+                </div>
+                <div style="font-size:2rem; font-family:'Orbitron'; margin-top:10px; color:white; text-shadow:0 0 10px rgba(255,255,255,0.1);">
+                    <% let totalScore = challenges.reduce((sum, c) => sum + 10, 0); %> 2,450 <span style="font-size:1rem; color:#8b9bb4;">PTS</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill anim-pulse" style="width: 65%;"></div></div>
+                <div style="text-align:right; font-size:0.7rem; color:#8b9bb4; margin-top:5px;">Rank #42 Global</div>
+            </div>
+
+            <div class="filter-group">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                    <h4><i class="fa-solid fa-layer-group"></i> SYSTEMS</h4>
+                </div>
+                <% ['Web Security', 'Cryptography', 'Exploitation', 'Forensics'].forEach(cat => { 
+                    let color = '#fff';
+                    if(cat.includes('Web')) color = '#0088ff';
+                    if(cat.includes('Crypt')) color = '#9d00ff';
+                    if(cat.includes('Exploit')) color = '#ff0044';
+                    if(cat.includes('Forensic')) color = '#ffcc00';
+                %>
+                <div class="filter-item hover-scale" style="border-left: 2px solid <%= color %>;">
+                    <span><span class="dot" style="background:<%= color %>; box-shadow:0 0 5px <%= color %>;"></span><%= cat %></span>
+                    <span style="color:rgba(255,255,255,0.2);">0<%= Math.floor(Math.random()*9)+1 %></span>
+                </div>
+                <% }) %>
+            </div>
+
+            <div class="system-logs">
+                <div style="color:#00ff88; margin-bottom:10px; font-weight:bold;">> SYSTEM_LOGS</div>
+                <div id="log-feed">
+                    <div class="log-entry">Initializing connection...</div>
+                    <div class="log-entry">Handshake verified.</div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content" style="background: transparent;">
+            
+            <div class="header-row anim-fade-up">
+                <div>
+                    <h1 class="glitch-text" data-text="Star Systems" style="font-family:'Orbitron'; font-size:2rem;">Star Systems</h1>
+                    <p style="color:#8b9bb4;">Select a celestial anomaly to begin analysis.</p>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <input type="text" class="search-input" placeholder="Search coordinates..." style="width:250px;">
+                </div>
+            </div>
+
+            <div class="challenges-grid">
+                <% challenges.forEach((c, index) => { 
+                    let color = '#fff';
+                    let icon = 'fa-code';
+                    if(c.category == 'Web') { color = '#0088ff'; icon = 'fa-globe'; }
+                    if(c.category == 'Crypt') { color = '#9d00ff'; icon = 'fa-key'; }
+                    if(c.category == 'Pwn') { color = '#ff0044'; icon = 'fa-bomb'; }
+                    if(c.category == 'Forensic') { color = '#ffcc00'; icon = 'fa-magnifying-glass'; }
+                    
+                    let delay = (index * 0.1) + 0.2; 
+                %>
+                
+                <div class="challenge-card tilt-card anim-fade-up" style="animation-delay: <%= delay %>s; border-top: 1px solid <%= color %>;">
+                    <div class="squad-shine"></div> <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                        <div class="card-icon" style="color: <%= color %>; border:1px solid rgba(255,255,255,0.1);">
+                            <i class="fa-solid <%= icon %>"></i>
+                        </div>
+                        <h3 style="font-family:'Orbitron'; color:white;"><%= c.points %></h3>
+                    </div>
+
+                    <div class="card-meta" style="margin-top:10px;">
+                        <span style="color:<%= color %>; background:rgba(255,255,255,0.05); padding:2px 8px; border-radius:4px;"><%= c.category %></span>
+                    </div>
+
+                    <h3 style="margin: 15px 0 10px 0;"><%= c.title %></h3>
+                    <p style="color:#8b9bb4; font-size:0.85rem; margin-bottom:20px; flex-grow:1; line-height:1.5;">
+                        <%= c.desc %>
+                    </p>
+
+                    <form action="/submit-flag" method="POST" class="flag-form">
+                        <input type="hidden" name="challengeId" value="<%= c.id %>">
+                        <input type="text" name="flagInput" class="flag-input" placeholder="flag{...}" required 
+                               style="background:rgba(0,0,0,0.3); border-color:rgba(255,255,255,0.1);">
+                        <button type="submit" class="btn-submit hover-glow" style="background:<%= color %>; color:black; border:none;">
+                            <i class="fa-solid fa-terminal"></i>
+                        </button>
+                    </form>
+                </div>
+                <% }) %>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 1. PRELOADER FADE OUT
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('preloader');
+            loader.style.opacity = '0';
+            setTimeout(() => { loader.style.display = 'none'; }, 500);
+        });
+
+        // 2. NAV SCROLL
+        let lastScrollTop = 0;
+        const navbar = document.getElementById("mainNav");
+        // Only apply scroll hide if main content scrolls (since dashboard has its own scroll in some layouts)
+        // But for consistency we attach to window
+        window.addEventListener("scroll", function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop) { navbar.style.top = "-100px"; } 
+            else { navbar.style.top = "0"; }
+            lastScrollTop = scrollTop;
+        });
+
+        // 3. 3D TILT
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -5; 
+                const rotateY = ((x - centerX) / centerX) * 5;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                
+                const shine = card.querySelector('.squad-shine');
+                if(shine) {
+                    shine.style.opacity = '1';
+                    shine.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 80%)`;
+                }
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+                const shine = card.querySelector('.squad-shine');
+                if(shine) shine.style.opacity = '0';
+            });
+        });
+
+        // 4. LIVE LOGS SIMULATION
+        const logs = [
+            "Scanning ports...", "User_Delta captured flag{...}", "Warning: Brute force detected", 
+            "Refreshing keys...", "Satellite downlink stable", "New challenge unlocked"
+        ];
+        setInterval(() => {
+            const feed = document.getElementById('log-feed');
+            const newLog = document.createElement('div');
+            newLog.className = 'log-entry anim-fade-left';
+            newLog.innerText = logs[Math.floor(Math.random() * logs.length)];
+            feed.prepend(newLog);
+            if(feed.children.length > 6) feed.lastChild.remove();
+        }, 3000);
+    </script>
+</body>
+</html>

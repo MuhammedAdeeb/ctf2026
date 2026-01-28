@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Mission | Interstellar</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <div class="stars"></div>
+        
+        <div class="auth-container">
+            <div class="auth-text">
+                <div class="pill-badge">● SECURE THE GALAXY</div>
+                <h1 class="auth-heading">Embark on an<br><span>Interstellar</span> Cyber<br>Mission</h1>
+                <p style="color: #8b9bb4; font-size: 1.1rem; line-height: 1.6; max-width: 500px;">
+                    Welcome back, Commander. Re-establish your secure uplink to access the mission dashboard.
+                </p>
+            </div>
+
+            <div class="glass-card">
+                <div class="form-tabs">
+                    <a href="/register" class="tab">Join Mission</a>
+                    <a href="#" class="tab active">Resume Mission</a>
+                </div>
+
+                <form action="/login" method="POST">
+                    
+                    <div class="input-group">
+                        <label class="input-label">Secure Uplink (Email)</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-fingerprint"></i>
+                            <input type="email" name="email" placeholder="agent@unifysec.com" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%; border:none; margin-top: 20px; cursor: pointer;">
+                        RE-ESTABLISH LINK
+                    </button>
+
+                    <p class="disclaimer">
+                        Trouble connecting? <a href="#">Contact Command</a>.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

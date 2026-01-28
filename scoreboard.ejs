@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard | Interstellar CTF</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Trigger the graph drawing animation manually to restart it on load if needed
+        const graph = document.querySelector('.graph-curve');
+        if(graph) {
+            graph.style.animation = 'none';
+            graph.offsetHeight; /* trigger reflow */
+            graph.style.animation = null; 
+        }
+    });
+</script>
+</head>
+<body>
+
+    <nav>
+         <a href="/" class="logo" style="text-decoration: none; color: white;">
+    <i class="fa-solid fa-rocket"></i> INTERSTELLAR CTF
+</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            
+            <a href="/challenges">Command Center</a>
+            <a href="/scoreboard" style="color:var(--accent-cyan);">Leaderboard</a>
+            <a href="/about">Briefing</a>
+        </div>
+        <div class="auth-buttons">
+            <% if(typeof user !== 'undefined' && user) { %>
+                <span style="color:white;">Cmdr. <%= user.name %></span>
+            <% } else { %>
+                <a href="/login" class="btn-login" style="color:white;">Log In</a>
+            <% } %>
+        </div>
+    </nav>
+
+    <div style="max-width: 1000px; margin: 0 auto; padding: 20px;">
+        
+        <div class="leaderboard-header">
+            <h1>Fleet <span>Trajectory</span> & Standings</h1>
+            <p style="color:#8b9bb4;">Track real-time progress of elite cybersecurity fleets.</p>
+        </div>
+
+        <div class="graph-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <div class="graph-title">CAPTURE VELOCITY</div>
+                    <div class="graph-subtitle">Points accumulation over last 24h cycle</div>
+                </div>
+                <div>
+                    <span style="background:#0b1a3a; border:1px solid var(--accent-cyan); color:var(--accent-cyan); padding:5px 10px; border-radius:15px; font-size:0.7rem;">● Live Feed</span>
+                </div>
+            </div>
+            
+            <div class="graph-curve">
+                <% if(teams.length > 0) { %>
+                <div class="graph-tooltip">
+                    <%= teams[0].name %> <br>
+                    <span style="color:white;"><%= teams[0].score %> pts</span>
+                </div>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="list-controls">
+            <h3 style="font-family:'Orbitron';">Top Squadrons</h3>
+            <input type="text" class="search-input" placeholder="Search fleet...">
+        </div>
+
+        <div style="display:flex; padding:0 30px; margin-bottom:10px; color:#8b9bb4; font-size:0.7rem; font-weight:bold; letter-spacing:1px;">
+            <div style="width:60px;">RANK</div>
+            <div style="flex:1;">FLEET NAME</div>
+            <div style="width:140px; text-align:right;">POINTS</div>
+            <div style="width:150px; margin-left:20px;">SOLVED</div>
+        </div>
+
+        <% teams.forEach((team, index) => { 
+            let rankClass = '';
+            if(index === 0) rankClass = 'rank-1';
+            if(index === 1) rankClass = 'rank-2';
+            if(index === 2) rankClass = 'rank-3';
+
+            // Simulating progress based on a max score of 2000
+            let percent = (team.score / 2000) * 100;
+            if(percent > 100) percent = 100;
+        %>
+        
+        <div class="squad-row <%= rankClass %>">
+            
+            <div class="rank-badge">
+                <% if(index === 0) { %>
+                    <i class="fa-solid fa-trophy"></i>
+                <% } else { %>
+                    <%= index + 1 %>
+                <% } %>
+            </div>
+
+            <div class="squad-info">
+                <div class="squad-name">
+                    <% if(index === 0) { %><span style="width:8px; height:8px; background:#00ff00; border-radius:50%; display:inline-block;"></span><% } %>
+                    <%= team.name %>
+                </div>
+                <div class="squad-meta">
+                    <i class="fa-solid fa-earth-americas"></i> Region <%= Math.floor(Math.random() * 5) + 1 %>
+                </div>
+            </div>
+
+            <div class="squad-points">
+                <%= team.score %>
+            </div>
+
+            <div>
+                <div class="solved-track">
+                    <div class="solved-fill" style="width: <%= percent %>%;"></div>
+                </div>
+                <div style="font-size:0.7rem; color:#666; text-align:right; margin-top:3px;">
+                    <%= Math.floor(team.score / 100) %>/20
+                </div>
+            </div>
+
+        </div>
+        <% }) %>
+
+        <% if(teams.length === 0) { %>
+            <div style="text-align:center; padding:50px; color:#8b9bb4;">
+                <i class="fa-solid fa-satellite-dish fa-2x"></i><br><br>
+                No telemetry data found.
+            </div>
+        <% } %>
+
+        <div class="pagination">
+            <a href="#" class="page-btn"><i class="fa-solid fa-chevron-left"></i></a>
+            <a href="#" class="page-btn active">1</a>
+            <a href="#" class="page-btn">2</a>
+            <a href="#" class="page-btn">3</a>
+            <a href="#" class="page-btn"><i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+
+    </div>
+
+    <footer style="background:transparent; border-top:none; text-align:center; margin-top:50px;">
+        <p style="color:#4b5563; font-size:0.8rem;">Interstellar CTF © 2026</p>
+    </footer>
+
+</body>
+</html>

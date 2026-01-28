@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interstellar CTF</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+
+    <nav id="mainNav" style="position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; display:flex; justify-content: center; padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(3, 7, 18, 0.95); backdrop-filter: blur(10px); transition: top 0.3s;">
+        <div style="width: 100%; max-width: 1200px; display: flex; justify-content: space-between; align-items: center;">
+            <a href="/" class="logo" style="text-decoration: none; color: white;">
+    <i class="fa-solid fa-rocket"></i> INTERSTELLAR CTF
+</a>
+            <div class="nav-links">
+                <a href="/" style="color:var(--accent-cyan);">Home</a><% if (user) { %>
+                    <a href="/challenges">Command Center</a>
+                <% } %><a href="/scoreboard">Leaderboard</a>
+                <a href="/about">Briefing</a>
+                
+                
+            </div>
+            <div class="auth-buttons">
+                <% if (user) { %>
+                    <span style="color:white; margin-right:15px;">Cmdr. <%= user.name %></span>
+                    <a href="/logout" class="btn-secondary hover-glow">Logout</a>
+                <% } else { %>
+                    <a href="/login" class="btn-login hover-scale">Log In</a>
+                    <a href="/register" class="btn-primary hover-glow">Register</a>
+                <% } %>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" style="display: flex; justify-content: center; padding: 0 20px; overflow: hidden;">
+        
+        <div style="width: 100%; max-width: 1200px; position: relative; display: flex; align-items: center; height: 100vh;">
+            
+            <div class="hero-content anim-fade-left" style="z-index: 2; width: 60%;">
+                <div class="status-badge anim-pulse">● SYSTEM ONLINE // V.4.0.2</div>
+                
+                <h1 class="glitch-text" data-text="BEYOND THE EVENT HORIZON" style="font-size: 4rem; line-height: 1.1; margin-bottom: 20px;">
+                    BEYOND THE <br><span style="color:var(--accent-cyan)">EVENT HORIZON</span>
+                </h1>
+                
+                <p class="hero-desc" style="max-width: 600px;">
+                    Enter the void. Test your cybersecurity skills in a gravity-defying CTF environment. 
+                    From orbital cryptography to nebula network forensics.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="<%= user ? '/challenges' : '/register' %>" class="btn-primary anim-pop delay-200">
+                        <i class="fa-solid fa-shuttle-space"></i> START MISSION
+                    </a>
+                    <a href="/about" class="btn-secondary anim-pop delay-300">
+                        <i class="fa-solid fa-terminal"></i> VIEW DEMO
+                    </a>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-item anim-fade-up delay-300">
+                        <h3>500+</h3>
+                        <p>ACTIVE HACKERS</p>
+                    </div>
+                    <div class="stat-item anim-fade-up delay-400">
+                        <h3>120</h3>
+                        <p>CHALLENGES</p>
+                    </div>
+                    <div class="stat-item anim-fade-up delay-500">
+                        <h3>$10k</h3>
+                        <p>PRIZE POOL</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="planet-graphic anim-float" style="position: absolute; right: -150px; top: 50%; margin-top: -300px; z-index: 1;">
+                <div class="planet-ring"></div>
+            </div>
+        </div>
+
+    </section>
+
+    <section style="background: #050c1f; display: flex; justify-content: center; padding: 80px 20px;">
+        <div style="width: 100%; max-width: 1200px;">
+            <h2 style="font-family:'Orbitron'; color:white; margin-bottom: 20px;" class="anim-fade-up">ADVANCED MISSION CONTROL</h2>
+            <p style="color:#8b9bb4; max-width:600px; margin-bottom: 40px;" class="anim-fade-up delay-100">
+                Real-time metrics on your capture progress. Integrate effectively with the tools you use.
+            </p>
+            
+            <div style="border:1px solid #1f2937; background:#0b1221; height:300px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#1f2937;" class="anim-fade-up delay-200 hover-glow">
+                <i class="fa-solid fa-chart-line fa-3x"></i>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo" style="justify-content:center; margin-bottom:20px;">INTERSTELLAR</div>
+        <p>&copy; 2026 Interstellar CTF. Built for better workflows.</p>
+    </footer>
+
+    <script>
+        let lastScrollTop = 0;
+        const navbar = document.getElementById("mainNav");
+        window.addEventListener("scroll", function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop) {
+                navbar.style.top = "-100px";
+            } else {
+                navbar.style.top = "0";
+            }
+            lastScrollTop = scrollTop;
+        });
+    </script>
+
+</body>
+</html>

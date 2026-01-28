@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Briefing | Interstellar</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+
+    <nav id="mainNav" style="position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; display:flex; justify-content: center; padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(3, 7, 18, 0.95); backdrop-filter: blur(10px); transition: top 0.3s;">
+        <div style="width: 100%; max-width: 1200px; display: flex; justify-content: space-between; align-items: center;">
+            <a href="/" class="logo" style="text-decoration: none; color: white;">
+    <i class="fa-solid fa-rocket"></i> INTERSTELLAR CTF
+</a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/challenges">Challenges</a>
+                <a href="/scoreboard">Scoreboard</a>
+                <a href="/about" style="color:var(--accent-cyan);">Briefing</a>
+            </div>
+            <div class="auth-buttons">
+                <% if(typeof user !== 'undefined' && user) { %>
+                    <span style="color:white;">Cmdr. <%= user.name %></span>
+                <% } else { %>
+                    <a href="/login" class="btn-login hover-scale">Log In</a>
+                <% } %>
+            </div>
+        </div>
+    </nav>
+
+    <div class="briefing-container" style="margin-top: 120px;">
+
+        <div class="briefing-header anim-fade-up">
+            <div class="incoming-badge anim-pulse">● Transmission Incoming</div>
+            <h1 class="briefing-title glitch-text" data-text="Mission Briefing">
+                Mission <span>Briefing</span>
+            </h1>
+            <p class="briefing-intro">
+                Welcome, operative. Access restricted information regarding the upcoming 
+                interstellar cybersecurity simulation. Decrypt the protocols below.
+            </p>
+        </div>
+
+        <div class="sub-nav anim-fade-up delay-100">
+            <a href="#event" class="sub-nav-link active"><i class="fa-solid fa-rocket"></i> About Event</a>
+            <a href="#organizers" class="sub-nav-link"><i class="fa-solid fa-users"></i> Organizers</a>
+            <a href="#devteam" class="sub-nav-link"><i class="fa-solid fa-code"></i> Dev Team</a>
+            <a href="#academy" class="sub-nav-link"><i class="fa-solid fa-graduation-cap"></i> Academy</a>
+        </div>
+
+        <div id="event" class="mission-grid" style="scroll-margin-top: 150px;">
+            <div class="mission-text anim-fade-left delay-200">
+                <h2>Operation: Void Shield</h2>
+                <p class="mission-desc">
+                    The galaxy's networks are under siege. Void Shield is a 24-hour Capture The Flag 
+                    competition designed to test your offensive and defensive cybersecurity capabilities 
+                    in a high-stakes, zero-gravity environment.
+                </p>
+                <div class="feature-box-grid">
+                    <div class="feature-box hover-scale anim-fade-up delay-300">
+                        <div class="feature-icon"><i class="fa-solid fa-stopwatch"></i></div>
+                        <div class="feature-title">24 Hours</div>
+                        <div class="feature-sub">Non-stop Simulation</div>
+                    </div>
+                    <div class="feature-box hover-scale anim-fade-up delay-400">
+                        <div class="feature-icon"><i class="fa-solid fa-trophy"></i></div>
+                        <div class="feature-title">5000 Credits</div>
+                        <div class="feature-sub">Prize Pool</div>
+                    </div>
+                </div>
+            </div>
+            <div class="visual-card anim-fade-right delay-200 tilt-card">
+                <div class="squad-shine"></div>
+                <div class="visual-bg"><div class="planet-curve anim-float"></div></div>
+                <div class="visual-overlay">
+                    <div style="font-size:0.7rem; color:var(--accent-cyan); margin-bottom:5px; font-weight:bold;">
+                        <span class="status-dot anim-pulse"></span> SYSTEM ONLINE
+                    </div>
+                    <h3 style="font-family:'Orbitron'; font-size:1.5rem;">Sector 7 Node</h3>
+                    <p style="color:#8b9bb4; font-size:0.8rem;">Prepare for deployment.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="organizers" style="scroll-margin-top: 150px;">
+            <div class="section-title anim-fade-up">
+                <div>Mission <span>Commanders</span></div>
+                <i class="fa-solid fa-user-astronaut" style="font-size:1.2rem; color:#8b9bb4;"></i>
+            </div>
+            
+            <div class="profile-grid">
+                <div class="profile-card tilt-card anim-fade-up delay-100">
+                    <div class="squad-shine"></div>
+                    <div class="profile-img" style="background-image:url('https://ui-avatars.com/api/?name=Alex+R&background=0b1a3a&color=00f0ff');">
+                        <div class="profile-img-ring"></div>
+                    </div>
+                    <div class="profile-role">Event Director</div>
+                    <h3 style="color:white; margin-bottom:5px;">Cmdr. Alex</h3>
+                    <p style="font-size:0.8rem; color:#8b9bb4;">Orchestrating chaos.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="profile-card tilt-card anim-fade-up delay-200">
+                    <div class="squad-shine"></div>
+                    <div class="profile-img" style="background-image:url('https://ui-avatars.com/api/?name=Sarah+K&background=0b1a3a&color=00f0ff');">
+                        <div class="profile-img-ring"></div>
+                    </div>
+                    <div class="profile-role">Logistics Lead</div>
+                    <h3 style="color:white; margin-bottom:5px;">Lt. Sarah</h3>
+                    <p style="font-size:0.8rem; color:#8b9bb4;">Supply chain security.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="profile-card tilt-card anim-fade-up delay-300">
+                    <div class="squad-shine"></div>
+                    <div class="profile-img" style="background-image:url('https://ui-avatars.com/api/?name=Mike+L&background=0b1a3a&color=00f0ff');">
+                        <div class="profile-img-ring"></div>
+                    </div>
+                    <div class="profile-role">Community Manager</div>
+                    <h3 style="color:white; margin-bottom:5px;">Officer Mike</h3>
+                    <p style="font-size:0.8rem; color:#8b9bb4;">Comms relay expert.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="devteam" style="scroll-margin-top: 150px;">
+            <div class="section-title anim-fade-up">
+                <div>Core <span>Engineers</span></div>
+                <i class="fa-solid fa-code" style="font-size:1.2rem; color:#8b9bb4;"></i>
+            </div>
+
+            <div class="profile-grid">
+                <div class="profile-card tilt-card anim-fade-up delay-100" style="border-color: rgba(157, 0, 255, 0.3);">
+                    <div class="squad-shine"></div>
+                    <div class="profile-img" style="border-color:#9d00ff; background-image:url('https://ui-avatars.com/api/?name=David+C&background=1a0525&color=d900ff');"></div>
+                    <div class="profile-role" style="color:#d900ff;">Full Stack Architect</div>
+                    <h3 style="color:white; margin-bottom:5px;">David Code</h3>
+                    <p style="font-size:0.8rem; color:#8b9bb4;">Builder of worlds.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="profile-card tilt-card anim-fade-up delay-200" style="border-color: rgba(157, 0, 255, 0.3);">
+                    <div class="squad-shine"></div>
+                    <div class="profile-img" style="border-color:#9d00ff; background-image:url('https://ui-avatars.com/api/?name=Emily+R&background=1a0525&color=d900ff');"></div>
+                    <div class="profile-role" style="color:#d900ff;">Security Analyst</div>
+                    <h3 style="color:white; margin-bottom:5px;">Emily Root</h3>
+                    <p style="font-size:0.8rem; color:#8b9bb4;">Breaker of things.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="profile-card tilt-card anim-fade-up delay-300" style="border-color: rgba(157, 0, 255, 0.3);">
+                    <div class="squad-shine"></div>
+                    <div class="profile-img" style="border-color:#9d00ff; background-image:url('https://ui-avatars.com/api/?name=Sam+X&background=1a0525&color=d900ff');"></div>
+                    <div class="profile-role" style="color:#d900ff;">Backend Ninja</div>
+                    <h3 style="color:white; margin-bottom:5px;">Sam Exploit</h3>
+                    <p style="font-size:0.8rem; color:#8b9bb4;">Database guardian.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="academy" style="scroll-margin-top: 150px; margin-bottom: 100px;">
+            <div class="section-title anim-fade-up">
+                <div>Flight <span>Academy</span></div>
+                <i class="fa-solid fa-graduation-cap" style="font-size:1.2rem; color:#8b9bb4;"></i>
+            </div>
+
+            <div class="academy-grid">
+                <div class="academy-card tilt-card anim-fade-up delay-100">
+                    <div class="squad-shine"></div>
+                    <div class="academy-header">
+                        <i class="fa-solid fa-shield-virus academy-icon"></i>
+                        <div style="position:absolute; bottom:10px; left:20px; font-weight:bold; color:white;">LEVEL 1</div>
+                    </div>
+                    <div class="academy-body">
+                        <h4 style="color:white; margin-bottom:10px;">Intro to Cybersecurity</h4>
+                        <p style="font-size:0.8rem; color:#8b9bb4; margin-bottom:20px;">
+                            Learn the basics of Linux, Networking, and simple exploitation.
+                        </p>
+                        <button class="btn-secondary" style="width:100%; font-size:0.8rem;">Enroll Now</button>
+                    </div>
+                </div>
+                <div class="academy-card tilt-card anim-fade-up delay-200">
+                    <div class="squad-shine"></div>
+                    <div class="academy-header" style="background:#1a0525;">
+                        <i class="fa-solid fa-bug academy-icon" style="color:#d900ff;"></i>
+                        <div style="position:absolute; bottom:10px; left:20px; font-weight:bold; color:white;">LEVEL 2</div>
+                    </div>
+                    <div class="academy-body">
+                        <h4 style="color:white; margin-bottom:10px;">Web Vulnerabilities</h4>
+                        <p style="font-size:0.8rem; color:#8b9bb4; margin-bottom:20px;">
+                            Master SQL Injection, XSS, and CSRF attacks in a lab environment.
+                        </p>
+                        <button class="btn-purple" style="width:100%; font-size:0.8rem;">Start Lab</button>
+                    </div>
+                </div>
+                <div class="academy-card tilt-card anim-fade-up delay-300">
+                    <div class="squad-shine"></div>
+                    <div class="academy-header" style="background:#0f3a2e;">
+                        <i class="fa-solid fa-file-code academy-icon" style="color:#00ff88;"></i>
+                        <div style="position:absolute; bottom:10px; left:20px; font-weight:bold; color:white;">LEVEL 3</div>
+                    </div>
+                    <div class="academy-body">
+                        <h4 style="color:white; margin-bottom:10px;">Reverse Engineering</h4>
+                        <p style="font-size:0.8rem; color:#8b9bb4; margin-bottom:20px;">
+                            Disassemble binaries and analyze malware signatures.
+                        </p>
+                        <button class="btn-cyan" style="width:100%; font-size:0.8rem;">Access Terminal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <footer style="text-align:center; padding:50px; color:#4b5563; font-size:0.8rem; border-top:1px solid rgba(255,255,255,0.05);">
+        &copy; 2026 Interstellar CTF. All systems operational. Encrypted connection established.
+    </footer>
+
+    <script>
+        // 1. SCROLL NAV HIDE
+        let lastScrollTop = 0;
+        const navbar = document.getElementById("mainNav");
+        window.addEventListener("scroll", function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop) {
+                navbar.style.top = "-100px";
+            } else {
+                navbar.style.top = "0";
+            }
+            lastScrollTop = scrollTop;
+        });
+
+        // 2. 3D TILT EFFECT (Applied to all .tilt-card elements)
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -5; // Subtle 5deg tilt
+                const rotateY = ((x - centerX) / centerX) * 5;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                
+                // Move shine
+                const shine = card.querySelector('.squad-shine');
+                if(shine) {
+                    shine.style.opacity = '1';
+                    shine.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 80%)`;
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+                const shine = card.querySelector('.squad-shine');
+                if(shine) shine.style.opacity = '0';
+            });
+        });
+    </script>
+
+</body>
+</html>

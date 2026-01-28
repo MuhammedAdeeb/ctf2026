@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Squadron Command | Interstellar CTF</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav>
+        <a href="/" class="logo" style="text-decoration: none; color: white;">
+    <i class="fa-solid fa-rocket"></i> INTERSTELLAR CTF
+</a>
+        <div class="auth-buttons" style="display:flex; align-items:center;">
+            <div style="text-align:right; margin-right:15px; line-height:1.2;">
+                <div style="font-size:0.7rem; color:var(--text-muted);">OPERATOR</div>
+                <div style="font-weight:bold; color:white;">Cmdr. <%= user.name %></div>
+            </div>
+            <img src="https://ui-avatars.com/api/?name=<%= user.name %>&background=0b1a3a&color=fff" style="border-radius:5px; border:1px solid var(--accent-cyan);" width="40">
+        </div>
+    </nav>
+
+    <div class="team-wrapper">
+        
+        <div class="split-container">
+            
+            <div class="team-card card-create">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px;">
+                    <h2><i class="fa-solid fa-cube"></i> Command New Fleet</h2>
+                    <i class="fa-solid fa-plus-circle fa-2x" style="opacity:0.3;"></i>
+                </div>
+                
+                <p style="color:#8b9bb4; font-size:0.9rem; margin-bottom:30px;">
+                    Initialize a new operations unit. As Fleet Commander, you will issue directives and manage access codes.
+                </p>
+
+                <form action="/team/create" method="POST">
+                    <label class="team-input-label">Fleet Designation (Team Name)</label>
+                    <input type="text" name="teamName" class="team-input" placeholder="ENTER FLEET NAME" required>
+
+                    <label class="team-input-label">Mission Statement (Optional)</label>
+                    <input type="text" class="team-input" placeholder="E.G. AD ASTRA PER ASPERA">
+
+                    <button type="submit" class="btn-cyan">
+                        <i class="fa-solid fa-qrcode"></i> Generate Warp Code
+                    </button>
+                </form>
+            </div>
+
+            <div class="divider-or">OR</div>
+
+            <div class="team-card card-join">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px;">
+                    <h2><i class="fa-solid fa-network-wired"></i> Dock with Fleet</h2>
+                    <i class="fa-solid fa-users fa-2x" style="opacity:0.3;"></i>
+                </div>
+
+                <p style="color:#8b9bb4; font-size:0.9rem; margin-bottom:30px;">
+                    Join an existing armada. Enter the encrypted warp code provided by your Fleet Commander.
+                </p>
+
+                <form action="/team/join" method="POST">
+                    <label class="team-input-label">Access Coordinates (Warp Code)</label>
+                    <input type="text" name="teamCode" class="team-input" placeholder="XXXX - XXXX - XXXX" style="letter-spacing:3px; font-family:monospace;" required>
+
+                    <div style="border-top:1px solid rgba(255,255,255,0.1); margin: 20px 0; position:relative;">
+                        <span style="position:absolute; top:-10px; left:35%; background:#0b1221; padding:0 10px; color:#8b9bb4; font-size:0.7rem;">OR SEARCH PUBLIC FLEETS</span>
+                    </div>
+
+                    <input type="text" class="team-input" placeholder="SEARCH ACTIVE SQUADRONS...">
+
+                    <button type="submit" class="btn-purple">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i> Initiate Docking
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="status-footer">
+        <div>SERVER: <span style="color:#00ff00;">OPTIMAL</span></div>
+        <div>LATENCY: <span style="color:#00ff00;">12ms</span></div>
+        <div style="flex:1; text-align:right;">ENCRYPTION LEVEL: MILITARY GRADE // v2.4.0-ALPHA</div>
+    </div>
+
+</body>
+</html>
